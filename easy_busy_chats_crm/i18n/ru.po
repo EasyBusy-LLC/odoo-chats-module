@@ -238,3 +238,23 @@ msgstr "Сообщения из чата"
 #: code:addons/easy_busy_chats_crm/models/easy_busy_create_opportunity.py:0
 msgid "Files from the chat"
 msgstr "Файлы из чата"
+
+#. module: easy_busy_chats_crm
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats_crm.res_config_settings_view_form
+msgid "Deals"
+msgstr "Сделки"
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_res_company__easy_busy_chat_messages_in_deal_title
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_res_config_settings__easy_busy_chat_messages_in_deal_title
+msgid "Selected messages in deal title"
+msgstr "Выбранные сообщения в названии сделки"
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,help:easy_busy_chats_crm.field_res_company__easy_busy_chat_messages_in_deal_title
+#: model:ir.model.fields,help:easy_busy_chats_crm.field_res_config_settings__easy_busy_chat_messages_in_deal_title
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats_crm.res_config_settings_view_form
+msgid ""
+"Selected text messages are added to the deal title, separated by commas. If "
+"the title is too long, it ends with ***** and the rest goes to the notes."
+msgstr "Выбранные текстовые сообщения добавляются в название сделки через запятую. Если название слишком длинное, оно заканчивается *****, а остальное попадает в заметки."

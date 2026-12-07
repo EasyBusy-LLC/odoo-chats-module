@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.easy.busy.chats.crm</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="easy_busy_chats.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='easy_busy_chats']" position="inside">
+                <block title="Deals" name="easy_busy_chats_crm_deals_setting_container">
+                    <setting id="easy_busy_chat_messages_in_deal_title_setting"
+                             company_dependent="1"
+                             help="Selected text messages are added to the deal title, separated by commas. If the title is too long, it ends with ***** and the rest goes to the notes.">
+                        <field name="easy_busy_chat_messages_in_deal_title"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
