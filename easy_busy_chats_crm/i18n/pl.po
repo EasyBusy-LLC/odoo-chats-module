@@ -243,3 +243,23 @@ msgstr "Wiadomości z czatu"
 #, python-format
 msgid "Files from the chat"
 msgstr "Pliki z czatu"
+
+#. module: easy_busy_chats_crm
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats_crm.res_config_settings_view_form
+msgid "Deals"
+msgstr "Szanse sprzedaży"
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_res_company__easy_busy_chat_messages_in_deal_title
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_res_config_settings__easy_busy_chat_messages_in_deal_title
+msgid "Selected messages in deal title"
+msgstr "Wybrane wiadomości w nazwie szansy sprzedaży"
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,help:easy_busy_chats_crm.field_res_company__easy_busy_chat_messages_in_deal_title
+#: model:ir.model.fields,help:easy_busy_chats_crm.field_res_config_settings__easy_busy_chat_messages_in_deal_title
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats_crm.res_config_settings_view_form
+msgid ""
+"Selected text messages are added to the deal title, separated by commas. If "
+"the title is too long, it ends with ***** and the rest goes to the notes."
+msgstr "Wybrane wiadomości tekstowe są dodawane do nazwy szansy sprzedaży, oddzielone przecinkami. Jeśli nazwa jest za długa, kończy się *****, a reszta trafia do notatek."

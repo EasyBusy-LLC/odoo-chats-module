@@ -1,6 +1,6 @@
 {
     'name': 'EasyBusy Chats CRM',
-    'version': '17.0.4.1.1',
+    'version': '17.0.4.2.1',
     'category': 'Sales/CRM',
     'summary': 'Create and merge CRM opportunities directly from EasyBusy chats.',
     'keywords': ['telegram', 'instagram', 'whatsapp', 'viber', 'webchat', 'messenger', 'facebook'],
@@ -19,6 +19,7 @@ Main features
 * Detect possible duplicate opportunities by customer, phone, or email.
 * Merge existing opportunities instead of creating duplicates.
 * Keep the opportunity creation flow inside the chat panel.
+* Optionally use the selected chat messages as the opportunity title.
 
 Dependencies
 ------------
@@ -32,6 +33,7 @@ Dependencies
     'data': [
         'security/ir.model.access.csv',
         'views/easy_busy_create_opportunity_views.xml',
+        'views/res_config_settings_views.xml',
     ],
     'installable': True,
     'auto_install': True,
