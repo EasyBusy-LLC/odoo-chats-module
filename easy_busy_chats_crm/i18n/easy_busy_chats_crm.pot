@@ -238,3 +238,23 @@ msgstr ""
 #: code:addons/easy_busy_chats_crm/models/easy_busy_create_opportunity.py:0
 msgid "Files from the chat"
 msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats_crm.res_config_settings_view_form
+msgid "Deals"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_res_company__easy_busy_chat_messages_in_deal_title
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_res_config_settings__easy_busy_chat_messages_in_deal_title
+msgid "Selected messages in deal title"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,help:easy_busy_chats_crm.field_res_company__easy_busy_chat_messages_in_deal_title
+#: model:ir.model.fields,help:easy_busy_chats_crm.field_res_config_settings__easy_busy_chat_messages_in_deal_title
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats_crm.res_config_settings_view_form
+msgid ""
+"Selected text messages are added to the deal title, separated by commas. If "
+"the title is too long, it ends with ***** and the rest goes to the notes."
+msgstr ""

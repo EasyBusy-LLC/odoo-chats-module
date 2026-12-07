@@ -21,6 +21,10 @@ CHAT_FILES_MAX_TOTAL_SIZE = 100 * 1024 * 1024
 CHAT_FILE_TIMEOUT = 15
 CHAT_FILE_MAX_REDIRECTS = 3
 
+# Deal title built from the selected chat messages (company setting).
+CHAT_TITLE_MAX_LENGTH = 100
+CHAT_TITLE_TRIM_MARKER = "*****"
+
 
 def _is_public_url(url):
     """Only fetch http(s) URLs whose host resolves to public addresses: the
@@ -137,7 +141,14 @@ class EasyBusyCreateOpportunity(models.TransientModel):
             res["contact_phone"] = contact_phone
         if "contact_email" in fields_list and not res.get("contact_email"):
             res["contact_email"] = contact_email
-        if "description" in fields_list:
+        title_split = self._split_chat_messages_for_title()
+        if title_split:
+            title, notes_messages = title_split
+            if "opportunity_name" in fields_list:
+                res["opportunity_name"] = title
+            if "description" in fields_list:
+                res["description"] = self._render_chat_messages(notes_messages, plain=True)
+        elif "description" in fields_list:
             res["description"] = self._default_description(res.get("description"))
         if "chat_link_id" in fields_list and not res.get("chat_link_id"):
             chat_link = self._find_chat_link_from_payload(payload, partner_id)
@@ -197,20 +208,66 @@ class EasyBusyCreateOpportunity(models.TransientModel):
         return description
 
     @api.model
-    def _render_chat_messages(self, messages):
+    def _split_chat_messages_for_title(self):
+        """When the company setting is on, build the deal title from the text of
+        the selected chat messages and return ``(title, notes_messages)``:
+        whole messages joined by commas, ending with the trim marker when not
+        all of them fit. ``notes_messages`` holds what the title doesn't show:
+        messages left out, messages without text, and the attachments of the
+        messages shown in the title. Returns ``None`` when the setting is off
+        or no selected message has text."""
+        if not self.env.company.sudo().easy_busy_chat_messages_in_deal_title:
+            return None
+        messages = self.env.context.get("easy_busy_chat_selected_messages")
+        if not messages or not isinstance(messages, list):
+            return None
+        messages = [message for message in messages if isinstance(message, dict)]
+        texts = {
+            index: " ".join((message.get("text") or "").split())
+            for index, message in enumerate(messages)
+        }
+        text_indexes = [index for index, text in texts.items() if text]
+        if not text_indexes:
+            return None
+
+        in_title = text_indexes
+        title = ", ".join(texts[index] for index in in_title)
+        if len(title) > CHAT_TITLE_MAX_LENGTH:
+            suffix = " " + CHAT_TITLE_TRIM_MARKER
+            budget = CHAT_TITLE_MAX_LENGTH - len(suffix)
+            in_title, parts = [], []
+            for index in text_indexes:
+                if len(", ".join(parts + [texts[index]])) > budget:
+                    break
+                parts.append(texts[index])
+                in_title.append(index)
+            if parts:
+                title = ", ".join(parts) + suffix
+            else:
+                # The first message alone is too long: cut it at a word
+                # boundary; it is kept in full in the notes.
+                cut = texts[text_indexes[0]][:budget]
+                if " " in cut:
+                    cut = cut.rsplit(" ", 1)[0]
+                title = cut.rstrip(" ,.;:") + suffix
+
+        notes_messages = []
+        for index, message in enumerate(messages):
+            if index not in in_title:
+                notes_messages.append(message)
+            elif message.get("attachments"):
+                notes_messages.append(dict(message, text=""))
+        return title, notes_messages
+
+    @api.model
+    def _render_chat_messages(self, messages, plain=False):
         """Render messages selected in the chat (normalized by the chats
-        client action) as HTML for the opportunity notes."""
+        client action) as HTML for the opportunity notes. With ``plain``, only
+        the message contents are kept: no "Chat messages" title, author or date."""
         blocks = []
         for message in messages:
             if not isinstance(message, dict):
                 continue
-            author = message.get("author") or (
-                _("Customer") if message.get("is_income") else _("Manager")
-            )
-            header = Markup("<b>%s</b>") % author
-            if message.get("date"):
-                header += Markup(" <small>%s</small>") % message["date"]
-
             content = Markup()
             text = (message.get("text") or "").strip()
             if text:
@@ -240,16 +297,30 @@ class EasyBusyCreateOpportunity(models.TransientModel):
                     attachments.append(Markup("%s") % name)
             if images:
                 content += Markup("<p>%s</p>") % Markup(" ").join(images)
-            if attachments:
+            if attachments and plain:
+                content += Markup("<p>%s</p>") % Markup(", ").join(attachments)
+            elif attachments:
                 content += Markup("<p><i>%s</i> %s</p>") % (
                     _("Attachments:"),
                     Markup(", ").join(attachments),
                 )
 
+            if plain:
+                if content:
+                    blocks.append(content)
+                continue
+            author = message.get("author") or (
+                _("Customer") if message.get("is_income") else _("Manager")
+            )
+            header = Markup("<b>%s</b>") % author
+            if message.get("date"):
+                header += Markup(" <small>%s</small>") % message["date"]
             blocks.append(Markup("<p>%s</p>%s") % (header, content))
 
         if not blocks:
             return False
+        if plain:
+            return Markup("").join(blocks)
         title = Markup("<p><b>%s</b></p>") % _("Chat messages")
         return title + Markup("").join(blocks)
 
