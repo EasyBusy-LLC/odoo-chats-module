@@ -21,6 +21,20 @@ class ResCompany(models.Model):
              "The chat then offers 'View Contact' instead of 'Create Contact'.",
     )
 
+    easy_busy_client_id = fields.Char(
+        string="Client ID",
+        default=False,
+        groups="base.group_system",
+        help="The client ID for the EasyBusy API.",
+    )
+
+    easy_busy_client_secret = fields.Char(
+        string="Client Secret",
+        default=False,
+        groups="base.group_system",
+        help="The client secret for the EasyBusy API.",
+    )
+    
     # ------------------------------------------------------------------
     # Phone normalisation helpers
     # ------------------------------------------------------------------
