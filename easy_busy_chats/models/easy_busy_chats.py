@@ -1,13 +1,17 @@
 import logging
+import requests
 
 from psycopg2 import IntegrityError
 
 from odoo import _, api, models
 from odoo.exceptions import UserError
 
+from .box_jwt import BoxJwt
+
 _logger = logging.getLogger(__name__)
 
 EASY_BUSY_PLUGIN_URL = 'https://chats.easy-busy.cloud/plugin/loader.js'
+EASY_BUSY_PLUGIN_AUTH_URL = 'https://api.easy-busy.cloud/chats/v1/plugin/box-edition/auth'
 
 # Mirrors the client-side precedence used in
 # static/src/core/web/chat_actions.js (contact.phoneNumber || chat.phoneNumber),
@@ -15,23 +19,91 @@ EASY_BUSY_PLUGIN_URL = 'https://chats.easy-busy.cloud/plugin/loader.js'
 # the automatic linking.
 PHONE_PAYLOAD_KEYS = ("phoneNumber", "phone_number", "phone", "contactPhone", "number")
 
+# Error codes returned by get_settings; the client maps each one to a message
+# (static/src/core/web/settings_messages.js).
+SETTINGS_ERROR_NOT_CONFIGURED = "not_configured"
+SETTINGS_ERROR_MISSING_EMAIL = "missing_email"
+SETTINGS_ERROR_USER_NOT_FOUND = "user_not_found"
+SETTINGS_ERROR_INVALID_CREDENTIALS = "invalid_credentials"
+SETTINGS_ERROR_SUBSCRIPTION_LIMIT = "subscription_limit"
+SETTINGS_ERROR_UNAVAILABLE = "unavailable"
+
+# English text of ChatsResource.PluginBoxUserNotFound in chats-api. The API
+# answers 401 both for this case and for a bad signature, so the message is
+# the only way to tell them apart.
+EASY_BUSY_AUTH_USER_NOT_FOUND_MESSAGE = "user not found in this company"
+
 
 class EasyBusyChats(models.Model):
     _name = 'easy.busy.chats'
-    _description = 'Easy Busy Chats'
+    _description = 'EasyBusy Chats'
 
     @api.model
     def get_settings(self):
         if not self.user_has_groups('easy_busy_chats.group_easy_busy_chats_user'):
             return {}
 
-        user = self.env.user
+        company = self.env.company.sudo()
+        client_id = company.easy_busy_client_id
+        client_secret = company.easy_busy_client_secret
+        email = self.env.user.email
+        if not client_id or not client_secret:
+            return {"error": SETTINGS_ERROR_NOT_CONFIGURED}
+        if not email:
+            return {"error": SETTINGS_ERROR_MISSING_EMAIL}
+
+        try:
+            jwt_token = BoxJwt.sign(email, client_secret, 7 * 24 * 60 * 60)
+            response = requests.post(
+                EASY_BUSY_PLUGIN_AUTH_URL,
+                json={"clientId": client_id, "token": jwt_token},
+                # The API localises error messages; pin English so the
+                # "user not found" message can be recognised below.
+                headers={"Accept-Language": "en-US"},
+                timeout=10,
+            )
+        except requests.RequestException as ex:
+            _logger.error("EasyBusy box-edition auth request failed for user %s: %s", self.env.user.id, ex)
+            return {"error": SETTINGS_ERROR_UNAVAILABLE}
+
+        if not response.ok:
+            error = self._easy_busy_auth_error(response)
+            _logger.warning(
+                "EasyBusy box-edition auth rejected for user %s: HTTP %s %s",
+                self.env.user.id, response.status_code, response.text[:500],
+            )
+            return {"error": error, "email": email}
+
+        try:
+            data = response.json() or {}
+        except ValueError:
+            data = {}
+        if not data.get("token") or not data.get("companyId"):
+            _logger.error("EasyBusy box-edition auth returned no token for user %s", self.env.user.id)
+            return {"error": SETTINGS_ERROR_UNAVAILABLE}
+
         return {
-            "accessToken": user.sudo().easy_busy_access_token or "",
-            "companyId": user.sudo().easy_busy_company_id or "",
+            "accessToken": data.get("token") or "",
+            "companyId": data.get("companyId") or "",
             "pluginUrl": EASY_BUSY_PLUGIN_URL,
             "lang": self.env.context.get("lang", "en_US").replace("_", "-"),
         }
+
+    @api.model
+    def _easy_busy_auth_error(self, response):
+        try:
+            message = str((response.json() or {}).get("error") or "")
+        except ValueError:
+            message = ""
+        status = response.status_code
+        if status == 401 and message.strip().lower() == EASY_BUSY_AUTH_USER_NOT_FOUND_MESSAGE:
+            return SETTINGS_ERROR_USER_NOT_FOUND
+        if status == 403 and message == "subscription_limit":
+            return SETTINGS_ERROR_SUBSCRIPTION_LIMIT
+        if status in (400, 401, 404):
+            # 404: unknown client ID; 401: bad secret or secret not set in EasyBusy.
+            return SETTINGS_ERROR_INVALID_CREDENTIALS
+        return SETTINGS_ERROR_UNAVAILABLE
 
     @api.model
     def on_open_chat(self, payload):

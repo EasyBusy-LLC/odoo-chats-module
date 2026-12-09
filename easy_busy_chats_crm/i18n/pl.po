@@ -112,13 +112,13 @@ msgstr "Nie łącz z klientem"
 
 #. module: easy_busy_chats_crm
 #: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__chat_link_id
-msgid "Easy Busy Chat Link"
-msgstr "Połączenie czatu Easy Busy"
+msgid "EasyBusy Chat Link"
+msgstr "Połączenie czatu EasyBusy"
 
 #. module: easy_busy_chats_crm
 #: model:ir.model,name:easy_busy_chats_crm.model_easy_busy_chats
-msgid "Easy Busy Chats"
-msgstr "Czaty Easy Busy"
+msgid "EasyBusy Chats"
+msgstr "Czaty EasyBusy"
 
 #. module: easy_busy_chats_crm
 #. odoo-python

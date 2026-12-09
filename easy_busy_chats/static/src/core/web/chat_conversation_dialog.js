@@ -8,6 +8,7 @@ import { useService } from "@web/core/utils/hooks";
 import { _t } from "@web/core/l10n/translation";
 import { getChatCallbacks } from "./chat_callbacks";
 import { loadChatsPlugin, mountChats, toProviderSlug } from "./chats_plugin";
+import { getSettingsMessage } from "./settings_messages";
 
 let nextTargetId = 1;
 
@@ -43,6 +44,7 @@ export class ChatConversationDialog extends Component {
         this.actionService = useService("action");
         this.dialogService = useService("dialog");
         this.notification = useService("notification");
+        this.user = useService("user");
         this.targetId = `easy_busy_chat_conversation_${nextTargetId++}`;
         this.rootRef = useRef("root");
         this.state = useState({
@@ -115,11 +117,9 @@ export class ChatConversationDialog extends Component {
     async mountPlugin() {
         try {
             const settings = await this.orm.call("easy.busy.chats", "get_settings");
-            if (!settings) {
-                throw new Error(_t("Failed to load settings"));
-            }
-            if (!settings.accessToken || !settings.companyId) {
-                throw new Error(_t("Easy Busy Chats is not configured"));
+            const message = getSettingsMessage(settings, this.user.isAdmin);
+            if (message) {
+                throw new Error(`${message.title}. ${message.description}`);
             }
             await loadChatsPlugin(settings.pluginUrl);
             if (this.isDestroyed) {

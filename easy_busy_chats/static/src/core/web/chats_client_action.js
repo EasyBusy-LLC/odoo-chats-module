@@ -5,6 +5,7 @@ import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { _t } from "@web/core/l10n/translation";
 import { getChatCallbacks } from "./chat_callbacks";
+import { getSettingsMessage } from "./settings_messages";
 
 export class ChatsClientAction extends Component {
 
@@ -48,18 +49,20 @@ export class ChatsClientAction extends Component {
             };
         };
 
-        const openUserSettings = async () => {
-            const action = await orm.call(
-                "res.users",
-                "action_open_easy_busy_chats_settings",
-                [[userService.userId]]
+        const openSettings = () =>
+            actionService.doAction(
+                {
+                    type: "ir.actions.act_window",
+                    name: _t("Settings"),
+                    res_model: "res.config.settings",
+                    views: [[false, "form"]],
+                    target: "inline",
+                    context: { module: "easy_busy_chats", bin_size: false },
+                },
+                { onClose: () => actionService.doAction("reload") }
             );
-            return actionService.doAction(action, {
-                onClose: () => actionService.doAction("reload"),
-            });
-        };
 
-        const showSettingsMessage = (title, description) => {
+        const showSettingsMessage = ({ title, description, canOpenSettings }) => {
             const messageContainer = document.getElementById("chat_container_holder_text");
             if (!messageContainer) {
                 return;
@@ -76,40 +79,25 @@ export class ChatsClientAction extends Component {
             descriptionElement.className = "o_easy_busy_chats_message_description";
             descriptionElement.textContent = description;
 
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "btn btn-primary";
-            button.textContent = _t("Open Settings");
-            button.addEventListener("click", () => {
-                void openUserSettings();
-            });
-
-            wrapper.append(titleElement, descriptionElement, button);
+            wrapper.append(titleElement, descriptionElement);
+            if (canOpenSettings) {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "btn btn-primary";
+                button.textContent = _t("Open Settings");
+                button.addEventListener("click", () => {
+                    void openSettings();
+                });
+                wrapper.append(button);
+            }
             messageContainer.replaceChildren(wrapper);
             messageContainer.style.display = "block";
         };
 
         const processSettingsSetup = (chatSettings) => {
-            //document.querySelector('.o_content').classList.add('chats-active');
-            if (!chatSettings) {
-                showSettingsMessage(
-                    _t("Failed to load settings"),
-                    _t("Easy Busy Chats settings are unavailable right now.")
-                );
-                return false;
-            }
-            if (!chatSettings.accessToken) {
-                showSettingsMessage(
-                    _t("Easy Busy Chats is not configured"),
-                    _t("Add your Easy Busy access token in Preferences to continue.")
-                );
-                return false;
-            }
-            if (!chatSettings.companyId) {
-                showSettingsMessage(
-                    _t("Easy Busy company is not connected"),
-                    _t("Open Preferences and load your Easy Busy companies to continue.")
-                );
+            const message = getSettingsMessage(chatSettings, userService.isAdmin);
+            if (message) {
+                showSettingsMessage(message);
                 return false;
             }
             return true;

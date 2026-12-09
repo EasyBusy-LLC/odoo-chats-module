@@ -1,6 +1,6 @@
 {
     'name': 'EasyBusy Chats',
-    'version': '17.0.3.2.0',
+    'version': '17.0.4.0.0',
     'category': 'Services/Chats',
     'summary': 'Unified messenger inbox in Odoo with contact linking and chat history.',
     'keywords': ['telegram', 'instagram', 'whatsapp', 'viber', 'webchat', 'messenger', 'facebook'],
@@ -24,7 +24,8 @@ Supported channels
 Key features
 ------------
 * Open the EasyBusy chat workspace inside Odoo from a dedicated menu.
-* Connect each Odoo user with an EasyBusy access token and company.
+* Connect the Odoo company to EasyBusy once with a client ID and secret;
+  users are signed in automatically by their email.
 * Link chats to existing contacts or create a new contact from a conversation.
 * Optionally recognise the contact of a chat automatically from its phone number
   (per-company setting).
@@ -35,8 +36,8 @@ Key features
 Getting started
 ---------------
 1. Install the module.
-2. Open user preferences and retrieve an EasyBusy access token.
-3. Select the EasyBusy company for the current user.
+2. Open Settings > EasyBusy Chats and enter the client ID and client secret.
+3. Make sure each user's email matches their EasyBusy account.
 4. Open the **Chats** menu and start working with linked conversations.
     """,
     'author': 'EasyBusyLLC',
@@ -49,7 +50,6 @@ Getting started
         'views/easy_busy_chats_views.xml',
         'views/res_config_settings_views.xml',
         'views/res_partner_views.xml',
-        'views/res_users_views.xml',
         'views/easy_busy_link_contact_views.xml',
     ],
     'assets': {
