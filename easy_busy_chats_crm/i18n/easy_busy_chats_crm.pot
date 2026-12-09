@@ -1,0 +1,308 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* easy_busy_chats_crm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:17+0000\n"
+"PO-Revision-Date: 2026-12-09 11:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: easy_busy_chats_crm
+#: model:ir.module.module,description:base.module_easy_busy_chats_crm
+msgid ""
+"\n"
+"EasyBusy Chats CRM\n"
+"==================\n"
+"\n"
+"EasyBusy Chats CRM extends the EasyBusy chat integration with CRM\n"
+"opportunity management tools.\n"
+"\n"
+"Main features\n"
+"-------------\n"
+"* Create a CRM opportunity from an EasyBusy conversation.\n"
+"* Link the opportunity to an existing customer or create a new one.\n"
+"* Detect possible duplicate opportunities by customer, phone, or email.\n"
+"* Merge existing opportunities instead of creating duplicates.\n"
+"* Keep the opportunity creation flow inside the chat panel.\n"
+"* Optionally use the selected chat messages as the opportunity title.\n"
+"\n"
+"Dependencies\n"
+"------------\n"
+"* ``easy_busy_chats``\n"
+"* ``crm``\n"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats_crm.view_easy_busy_create_opportunity_form
+msgid "Assign this opportunity to"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#. odoo-python
+#: code:addons/easy_busy_chats_crm/models/easy_busy_create_opportunity.py:0
+msgid "Attachments:"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats_crm.view_easy_busy_create_opportunity_form
+msgid "Cancel"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__name
+msgid "Chat Title"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#. odoo-python
+#: code:addons/easy_busy_chats_crm/models/easy_busy_create_opportunity.py:0
+msgid "Chat messages"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model,name:easy_busy_chats_crm.model_res_company
+msgid "Company"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model,name:easy_busy_chats_crm.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__contact_email
+msgid "Contact Email"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__contact_phone
+msgid "Contact Phone"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__conversion_action
+msgid "Conversion Action"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats_crm.view_easy_busy_create_opportunity_form
+msgid "Convert to Opportunity"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields.selection,name:easy_busy_chats_crm.selection__easy_busy_create_opportunity__conversion_action__convert
+msgid "Convert to opportunity"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.actions.act_window,name:easy_busy_chats_crm.action_easy_busy_create_opportunity
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats_crm.view_easy_busy_create_opportunity_form
+msgid "Create Opportunity"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model,name:easy_busy_chats_crm.model_easy_busy_create_opportunity
+msgid "Create Opportunity from EasyBusy Chat"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields.selection,name:easy_busy_chats_crm.selection__easy_busy_create_opportunity__customer_action__create
+msgid "Create a new customer"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.module.module,summary:base.module_easy_busy_chats_crm
+msgid "Create and merge CRM opportunities directly from EasyBusy chats."
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#. odoo-python
+#: code:addons/easy_busy_chats_crm/models/easy_busy_create_opportunity.py:0
+msgid "Created from EasyBusy chat"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#. odoo-python
+#: code:addons/easy_busy_chats_crm/models/easy_busy_create_opportunity.py:0
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__customer_action
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__partner_id
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats_crm.view_easy_busy_create_opportunity_form
+msgid "Customer"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__new_partner_name
+msgid "Customer Name"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats_crm.res_config_settings_view_form
+msgid "Deals"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_chats__display_name
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__display_name
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_res_company__display_name
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields.selection,name:easy_busy_chats_crm.selection__easy_busy_create_opportunity__customer_action__nothing
+msgid "Do not link to a customer"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__chat_link_id
+msgid "Easy Busy Chat Link"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model,name:easy_busy_chats_crm.model_easy_busy_chats
+msgid "Easy Busy Chats"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.module.module,shortdesc:base.module_easy_busy_chats_crm
+msgid "EasyBusy Chats CRM"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#. odoo-python
+#: code:addons/easy_busy_chats_crm/models/easy_busy_create_opportunity.py:0
+msgid "EasyBusy Opportunity"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#. odoo-python
+#: code:addons/easy_busy_chats_crm/models/easy_busy_create_opportunity.py:0
+msgid "File"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#. odoo-python
+#: code:addons/easy_busy_chats_crm/models/easy_busy_create_opportunity.py:0
+msgid "Files from the chat"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_chats__id
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__id
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_res_company__id
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__description
+msgid "Internal Notes"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields.selection,name:easy_busy_chats_crm.selection__easy_busy_create_opportunity__customer_action__exist
+msgid "Link to an existing customer"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#. odoo-python
+#: code:addons/easy_busy_chats_crm/models/easy_busy_create_opportunity.py:0
+msgid "Manager"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields.selection,name:easy_busy_chats_crm.selection__easy_busy_create_opportunity__conversion_action__merge
+msgid "Merge with existing opportunities"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__duplicated_lead_ids
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats_crm.view_easy_busy_create_opportunity_form
+msgid "Opportunities"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats_crm.view_easy_busy_create_opportunity_form
+msgid "Opportunity Details"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__opportunity_name
+msgid "Opportunity Title"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats_crm.view_easy_busy_create_opportunity_form
+msgid "Optional notes for the salesperson"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#. odoo-python
+#: code:addons/easy_busy_chats_crm/models/easy_busy_create_opportunity.py:0
+msgid "Please choose a customer to link the opportunity to."
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#. odoo-python
+#: code:addons/easy_busy_chats_crm/models/easy_busy_create_opportunity.py:0
+msgid "Please provide the name of the customer to create."
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__team_id
+msgid "Sales Team"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__user_id
+msgid "Salesperson"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#. odoo-python
+#: code:addons/easy_busy_chats_crm/models/easy_busy_create_opportunity.py:0
+msgid "Select at least two opportunities to merge."
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_res_company__easy_busy_chat_messages_in_deal_title
+#: model:ir.model.fields,field_description:easy_busy_chats_crm.field_res_config_settings__easy_busy_chat_messages_in_deal_title
+msgid "Selected messages in deal title"
+msgstr ""
+
+#. module: easy_busy_chats_crm
+#: model:ir.model.fields,help:easy_busy_chats_crm.field_res_company__easy_busy_chat_messages_in_deal_title
+#: model:ir.model.fields,help:easy_busy_chats_crm.field_res_config_settings__easy_busy_chat_messages_in_deal_title
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats_crm.res_config_settings_view_form
+msgid ""
+"Selected text messages are added to the deal title, separated by commas. If "
+"the title is too long, it ends with ***** and the rest goes to the notes."
+msgstr ""

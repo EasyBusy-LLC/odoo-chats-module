@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_easy_busy_chats_user,easy_busy_chats.user,easy.busy.chats,group_easy_busy_chats_user,crud,
+access_easy_busy_chat_link_user,easy_busy_chat_link.user,easy.busy.chat.link,group_easy_busy_chats_user,crud,
+access_easy_busy_link_contact_wizard,easy_busy_link_contact.wizard,easy.busy.link.contact,group_easy_busy_chats_user,cru,

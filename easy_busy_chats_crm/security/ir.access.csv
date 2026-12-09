@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_easy_busy_create_opportunity_wizard,easy_busy_create_opportunity.wizard,easy.busy.create.opportunity,easy_busy_chats.group_easy_busy_chats_user,cru,
