@@ -60,7 +60,7 @@ class EasyBusyCreateOpportunity(models.TransientModel):
     )
     chat_link_id = fields.Many2one(
         "easy.busy.chat.link",
-        string="Easy Busy Chat Link",
+        string="EasyBusy Chat Link",
         readonly=True,
         default=lambda self: self._default_chat_link_id(),
     )

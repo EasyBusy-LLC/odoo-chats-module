@@ -173,12 +173,12 @@ msgstr ""
 
 #. module: easy_busy_chats_crm
 #: model:ir.model.fields,field_description:easy_busy_chats_crm.field_easy_busy_create_opportunity__chat_link_id
-msgid "Easy Busy Chat Link"
+msgid "EasyBusy Chat Link"
 msgstr ""
 
 #. module: easy_busy_chats_crm
 #: model:ir.model,name:easy_busy_chats_crm.model_easy_busy_chats
-msgid "Easy Busy Chats"
+msgid "EasyBusy Chats"
 msgstr ""
 
 #. module: easy_busy_chats_crm

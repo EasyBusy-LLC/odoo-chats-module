@@ -19,6 +19,14 @@
                             <field name="easy_busy_auto_link_partner_by_phone"/>
                         </setting>
                     </block>
+                    <block title="Authentication" name="easy_busy_chats_authentication_setting_container">
+                        <setting id="easy_busy_client_id_setting" company_dependent="1">
+                            <field name="easy_busy_client_id"/>
+                        </setting>
+                        <setting id="easy_busy_client_secret_setting" company_dependent="1">
+                            <field name="easy_busy_client_secret" password="True"/>
+                        </setting>
+                    </block>
                 </app>
             </xpath>
         </field>
