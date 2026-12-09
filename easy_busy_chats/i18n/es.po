@@ -22,24 +22,14 @@ msgid "Account"
 msgstr "Cuenta"
 
 #. module: easy_busy_chats
-#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_users_form_easy_busy_chats
-#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_users_form_easy_busy_chats_dialog
-#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_users_form_simple_modify_easy_busy_chats
-msgid "Add a token to populate companies"
-msgstr "Agrega un token para cargar las empresas"
-
-#. module: easy_busy_chats
-#. odoo-python
-#: code:addons/easy_busy_chats/models/res_users.py:0
-msgid "Add your Easy Busy access token first."
-msgstr "Primero agrega tu token de acceso de Easy Busy."
-
-#. module: easy_busy_chats
 #. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chats_client_action.js:0
-msgid "Add your Easy Busy access token in Preferences to continue."
+#: code:addons/easy_busy_chats/static/src/core/web/settings_messages.js:0
+msgid ""
+"Add an email to your Odoo user. It must match the email of your EasyBusy "
+"account."
 msgstr ""
-"Para continuar, agrega tu token de acceso de Easy Busy en Preferencias."
+"Añade un correo electrónico a tu usuario de Odoo. Debe coincidir con el "
+"correo de tu cuenta de EasyBusy."
 
 #. module: easy_busy_chats
 #: model:res.groups,name:easy_busy_chats.group_easy_busy_chats_admin
@@ -48,16 +38,29 @@ msgstr "Administrador"
 
 #. module: easy_busy_chats
 #. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.xml:0
+msgid "All Chats"
+msgstr "Todos los chats"
+
+#. module: easy_busy_chats
+#. odoo-javascript
 #: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
-msgid "Associate this chat with an existing contact."
-msgstr "Asociar este chat con un contacto existente."
+msgid "Audio"
+msgstr "Audio"
+
+#. module: easy_busy_chats
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats.res_config_settings_view_form
+msgid "Authentication"
+msgstr "Autenticación"
 
 #. module: easy_busy_chats
 #: model_terms:ir.ui.view,arch_db:easy_busy_chats.res_config_settings_view_form
 msgid ""
 "Automatically link the chat to the contact that already owns this phone "
 "number instead of linking it manually."
-msgstr "Vincular automáticamente el chat al contacto que ya tiene este número de teléfono en lugar de vincularlo manualmente."
+msgstr ""
+"Vincular automáticamente el chat al contacto que ya tiene este número de "
+"teléfono en lugar de vincularlo manualmente."
 
 #. module: easy_busy_chats
 #: model:ir.model.fields,field_description:easy_busy_chats.field_res_company__easy_busy_auto_link_partner_by_phone
@@ -65,7 +68,15 @@ msgstr "Vincular automáticamente el chat al contacto que ya tiene este número 
 msgid ""
 "Automatically link the contact to the phone number if the contact exists in "
 "partners"
-msgstr "Vincular automáticamente el contacto al número de teléfono si el contacto ya existe en los contactos"
+msgstr ""
+"Vincular automáticamente el contacto al número de teléfono si el contacto ya"
+" existe en los contactos"
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
+msgid "Call"
+msgstr "Llamada"
 
 #. module: easy_busy_chats
 #: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_easy_busy_link_contact_form
@@ -88,6 +99,19 @@ msgid "Chat URL"
 msgstr "URL del chat"
 
 #. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.js:0
+msgid "Chat created and linked to %s."
+msgstr "Chat creado y vinculado a %s."
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
+#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.js:0
+msgid "Chat unlinked from the contact."
+msgstr "Chat desvinculado del contacto."
+
+#. module: easy_busy_chats
 #: model:ir.actions.client,name:easy_busy_chats.action_chats
 #: model:ir.ui.menu,name:easy_busy_chats.menu_root_discuss
 #: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_partner_form_easy_busy_chats
@@ -95,12 +119,39 @@ msgid "Chats"
 msgstr "Chats"
 
 #. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/settings_messages.js:0
+msgid "Check the EasyBusy Client ID and Client Secret in Settings."
+msgstr "Revisa el Client ID y el Client Secret de EasyBusy en Ajustes."
+
+#. module: easy_busy_chats
 #: model_terms:ir.ui.view,arch_db:easy_busy_chats.res_config_settings_view_form
 msgid ""
 "Checked the first time a chat is opened. The phone number reported by the "
 "messenger is normalised with the country of this company before being "
 "compared with the phone fields of your contacts."
-msgstr "Se comprueba la primera vez que se abre un chat. El número de teléfono informado por el mensajero se normaliza con el país de esta compañía antes de compararlo con los campos de teléfono de sus contactos."
+msgstr ""
+"Se comprueba la primera vez que se abre un chat. El número de teléfono "
+"informado por el mensajero se normaliza con el país de esta compañía antes "
+"de compararlo con los campos de teléfono de sus contactos."
+
+#. module: easy_busy_chats
+#: model:ir.model.fields,field_description:easy_busy_chats.field_res_company__easy_busy_client_id
+#: model:ir.model.fields,field_description:easy_busy_chats.field_res_config_settings__easy_busy_client_id
+msgid "Client ID"
+msgstr "Client ID"
+
+#. module: easy_busy_chats
+#: model:ir.model.fields,field_description:easy_busy_chats.field_res_company__easy_busy_client_secret
+#: model:ir.model.fields,field_description:easy_busy_chats.field_res_config_settings__easy_busy_client_secret
+msgid "Client Secret"
+msgstr "Client Secret"
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.xml:0
+msgid "Close"
+msgstr "Cerrar"
 
 #. module: easy_busy_chats
 #: model:ir.model,name:easy_busy_chats.model_res_company
@@ -108,21 +159,13 @@ msgid "Companies"
 msgstr "Compañías"
 
 #. module: easy_busy_chats
-#: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_company__external_id
-msgid "Company ID"
-msgstr "ID de empresa"
-
-#. module: easy_busy_chats
-#: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_company__name
-msgid "Company Name"
-msgstr "Nombre de empresa"
-
-#. module: easy_busy_chats
 #: model:ir.model,name:easy_busy_chats.model_res_config_settings
 msgid "Config Settings"
 msgstr "Ajustes de configuración"
 
 #. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
 #: model:ir.model,name:easy_busy_chats.model_res_partner
 #: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_chat_link__partner_id
 msgid "Contact"
@@ -134,24 +177,15 @@ msgid "Contact ID"
 msgstr "ID de contacto"
 
 #. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/settings_messages.js:0
+msgid "Contact your administrator to get access."
+msgstr "Contacta con tu administrador para obtener acceso."
+
+#. module: easy_busy_chats
 #: model_terms:ir.ui.view,arch_db:easy_busy_chats.res_config_settings_view_form
 msgid "Contacts"
 msgstr "Contactos"
-
-#. module: easy_busy_chats
-#. odoo-python
-#: code:addons/easy_busy_chats/models/res_users.py:0
-msgid ""
-"Could not load Easy Busy companies. Verify the access token and try again."
-msgstr ""
-"No se pudieron cargar las empresas de Easy Busy. Verifica el token de acceso "
-"e inténtalo de nuevo."
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/easy_busy_token_field.js:0
-msgid "Could not refresh Easy Busy companies."
-msgstr "No se pudieron actualizar las empresas de Easy Busy."
 
 #. module: easy_busy_chats
 #. odoo-javascript
@@ -166,9 +200,15 @@ msgid "Create Opportunity"
 msgstr "Crear oportunidad"
 
 #. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
+msgid "Create a deal; selected messages are added to its notes."
+msgstr ""
+"Crear una oportunidad; los mensajes seleccionados se añaden a sus notas."
+
+#. module: easy_busy_chats
 #: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_chat_link__create_uid
 #: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_chats__create_uid
-#: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_company__create_uid
 #: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_link_contact__create_uid
 msgid "Created by"
 msgstr "Creado por"
@@ -176,7 +216,6 @@ msgstr "Creado por"
 #. module: easy_busy_chats
 #: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_chat_link__create_date
 #: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_chats__create_date
-#: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_company__create_date
 #: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_link_contact__create_date
 msgid "Created on"
 msgstr "Fecha de creación"
@@ -187,96 +226,104 @@ msgid "Customer"
 msgstr "Cliente"
 
 #. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
+msgid "Deals (%s)"
+msgstr "Oportunidades (%s)"
+
+#. module: easy_busy_chats
 #: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_chat_link__display_name
 #: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_chats__display_name
-#: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_company__display_name
 #: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_link_contact__display_name
 msgid "Display Name"
 msgstr "Nombre visible"
 
 #. module: easy_busy_chats
-#: model:ir.model.fields,field_description:easy_busy_chats.field_res_users__easy_busy_access_token
-msgid "Easy Busy Access Token"
-msgstr "Token de acceso Easy Busy"
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
+msgid "Document"
+msgstr "Documento"
 
 #. module: easy_busy_chats
 #: model:ir.model,name:easy_busy_chats.model_easy_busy_chat_link
-msgid "Easy Busy Chat Link"
-msgstr "Enlace de chat Easy Busy"
+msgid "EasyBusy Chat Link"
+msgstr "Enlace de chat EasyBusy"
 
 #. module: easy_busy_chats
 #: model:ir.model,name:easy_busy_chats.model_easy_busy_chats
-#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_users_form_easy_busy_chats
-#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_users_form_simple_modify_easy_busy_chats
-msgid "Easy Busy Chats"
-msgstr "Easy Busy Chats"
-
-#. module: easy_busy_chats
-#. odoo-python
-#: code:addons/easy_busy_chats/models/res_users.py:0
-#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_users_form_easy_busy_chats_dialog
-msgid "Easy Busy Chats Settings"
-msgstr "Configuración de Easy Busy Chats"
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chats_client_action.js:0
-msgid "Easy Busy Chats is not configured"
-msgstr "Easy Busy Chats no está configurado"
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chats_client_action.js:0
-msgid "Easy Busy Chats settings are unavailable right now."
-msgstr "La configuración de Easy Busy Chats no está disponible ahora mismo."
-
-#. module: easy_busy_chats
-#: model:ir.model,name:easy_busy_chats.model_easy_busy_company
-#: model:ir.model.fields,field_description:easy_busy_chats.field_res_users__easy_busy_company_id
-msgid "Easy Busy Company"
-msgstr "Empresa Easy Busy"
-
-#. module: easy_busy_chats
-#: model:ir.model.fields,field_description:easy_busy_chats.field_res_users__easy_busy_company_name
-msgid "Easy Busy Company Name"
-msgstr "Nombre de empresa Easy Busy"
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chats_client_action.js:0
-msgid "Easy Busy company is not connected"
-msgstr "La empresa Easy Busy no está conectada"
-
-#. module: easy_busy_chats
 #: model_terms:ir.ui.view,arch_db:easy_busy_chats.res_config_settings_view_form
 msgid "EasyBusy Chats"
 msgstr "EasyBusy Chats"
 
 #. module: easy_busy_chats
 #. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chats_client_action.js:0
+#: code:addons/easy_busy_chats/static/src/core/web/settings_messages.js:0
+msgid "EasyBusy Chats is not configured"
+msgstr "EasyBusy Chats no está configurado"
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/settings_messages.js:0
+msgid "EasyBusy Chats settings are unavailable right now."
+msgstr "La configuración de EasyBusy Chats no está disponible ahora mismo."
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/settings_messages.js:0
+msgid "EasyBusy rejected the connection keys"
+msgstr "EasyBusy rechazó las claves de conexión"
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/settings_messages.js:0
+msgid "EasyBusy user limit reached"
+msgstr "Se alcanzó el límite de usuarios de EasyBusy"
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/settings_messages.js:0
+msgid "EasyBusy user not found"
+msgstr "Usuario de EasyBusy no encontrado"
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/settings_messages.js:0
+msgid "Enter the EasyBusy Client ID and Client Secret in Settings."
+msgstr "Introduce el Client ID y el Client Secret de EasyBusy en Ajustes."
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/settings_messages.js:0
 msgid "Failed to load settings"
 msgstr "No se pudo cargar la configuración"
 
 #. module: easy_busy_chats
-#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_users_form_easy_busy_chats
-#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_users_form_easy_busy_chats_dialog
-#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_users_form_simple_modify_easy_busy_chats
-msgid "Get Token"
-msgstr "Obtener token"
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.js:0
+msgid "Failed to load the chat"
+msgstr "No se pudo cargar el chat"
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chats_plugin.js:0
+msgid "Failed to load the chats plugin"
+msgstr "No se pudo cargar el plugin de chats"
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
+msgid "Failed to unlink the contact."
+msgstr "No se pudo desvincular el contacto."
 
 #. module: easy_busy_chats
 #. odoo-python
 #: code:addons/easy_busy_chats/models/easy_busy_chat_link.py:0
-#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_easy_busy_chat_link_form
-#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_partner_form_easy_busy_chats
 msgid "Go to Chat"
 msgstr "Ir al chat"
 
 #. module: easy_busy_chats
 #: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_chat_link__id
 #: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_chats__id
-#: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_company__id
 #: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_link_contact__id
 msgid "ID"
 msgstr "ID"
@@ -284,7 +331,6 @@ msgstr "ID"
 #. module: easy_busy_chats
 #: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_chat_link__write_uid
 #: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_chats__write_uid
-#: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_company__write_uid
 #: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_link_contact__write_uid
 msgid "Last Updated by"
 msgstr "Actualizado por"
@@ -292,7 +338,6 @@ msgstr "Actualizado por"
 #. module: easy_busy_chats
 #: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_chat_link__write_date
 #: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_chats__write_date
-#: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_company__write_date
 #: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_link_contact__write_date
 msgid "Last Updated on"
 msgstr "Fecha de actualización"
@@ -317,9 +362,22 @@ msgstr "Vincular chat con contacto existente"
 
 #. module: easy_busy_chats
 #. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
+msgid "Linked contact"
+msgstr "Contacto vinculado"
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.xml:0
 #: code:addons/easy_busy_chats/static/src/core/web/chats_client_action.xml:0
 msgid "Loading..."
 msgstr "Cargando..."
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
+msgid "Manage Deals"
+msgstr "Gestionar oportunidades"
 
 #. module: easy_busy_chats
 #: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_easy_busy_chat_link_form
@@ -339,17 +397,35 @@ msgid "Missing chat payload to link with the contact."
 msgstr "Faltan datos del chat para vincular con el contacto."
 
 #. module: easy_busy_chats
-#. odoo-python
-#: code:addons/easy_busy_chats/models/res_users.py:0
-msgid "No Easy Busy companies were found for this token."
-msgstr "No se encontraron empresas de Easy Busy para este token."
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_partner_form_easy_busy_chats
+msgid "New Chat"
+msgstr "Nuevo chat"
 
 #. module: easy_busy_chats
 #. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chats_client_action.js:0
-msgid "Open Preferences and load your Easy Busy companies to continue."
+#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
+msgid "No contact linked to this chat"
+msgstr "No hay ningún contacto vinculado a este chat"
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/settings_messages.js:0
+msgid ""
+"No user with the email %s was found in the connected company. Ask your "
+"EasyBusy administrator to add this user or change the email of your Odoo "
+"user."
 msgstr ""
-"Abre las preferencias y carga tus empresas de Easy Busy para continuar."
+"No se encontró ningún usuario con el correo %s en la empresa conectada. Pide"
+" al administrador de EasyBusy que añada este usuario o cambia el correo de "
+"tu usuario de Odoo."
+
+#. module: easy_busy_chats
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_easy_busy_chat_link_form
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_partner_form_easy_busy_chats
+msgid "Open Chat"
+msgstr "Abrir chat"
 
 #. module: easy_busy_chats
 #. odoo-javascript
@@ -360,27 +436,20 @@ msgstr "Abrir configuración"
 #. module: easy_busy_chats
 #. odoo-javascript
 #: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
-msgid "Open a dialog to create a new contact."
-msgstr "Abrir un diálogo para crear un nuevo contacto."
+msgid "Opportunities"
+msgstr "Oportunidades"
 
 #. module: easy_busy_chats
 #. odoo-javascript
 #: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
-msgid "Open a new CRM opportunity form."
-msgstr "Abrir un nuevo formulario de oportunidad CRM."
+msgid "Opportunity"
+msgstr "Oportunidad"
 
 #. module: easy_busy_chats
 #. odoo-javascript
 #: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
-msgid "Open the existing contact form."
-msgstr "Abrir el formulario del contacto existente."
-
-#. module: easy_busy_chats
-#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_users_form_easy_busy_chats
-#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_users_form_easy_busy_chats_dialog
-#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_users_form_simple_modify_easy_busy_chats
-msgid "Paste your Easy Busy access token"
-msgstr "Pega tu token de acceso Easy Busy"
+msgid "Photo"
+msgstr "Foto"
 
 #. module: easy_busy_chats
 #: model:ir.model.fields,help:easy_busy_chats.field_easy_busy_link_contact__partner_id
@@ -393,13 +462,90 @@ msgid "Provider"
 msgstr "Proveedor"
 
 #. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chats_client_action.js:0
+msgid "Settings"
+msgstr "Ajustes"
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
+msgid "Sticker"
+msgstr "Sticker"
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/settings_messages.js:0
+msgid ""
+"The EasyBusy plan has no free seats. Ask your administrator to upgrade it."
+msgstr ""
+"El plan de EasyBusy no tiene plazas libres. Pide a tu administrador que lo "
+"mejore."
+
+#. module: easy_busy_chats
 #: model:ir.model.constraint,message:easy_busy_chats.constraint_easy_busy_chat_link_easy_busy_chat_link_unique
 msgid "The chat link already exists for this contact."
 msgstr "El enlace del chat ya existe para este contacto."
 
 #. module: easy_busy_chats
-#: model:ir.model,name:easy_busy_chats.model_res_users
-#: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_company__user_id
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.js:0
+msgid "The chat was created but not linked to the contact."
+msgstr "El chat se creó, pero no se vinculó al contacto."
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.js:0
+msgid ""
+"The chat was created, but it can't be opened here. Find it in All Chats."
+msgstr ""
+"El chat se creó, pero no se puede abrir aquí. Búsquelo en Todos los chats."
+
+#. module: easy_busy_chats
+#: model:ir.model.fields,help:easy_busy_chats.field_res_company__easy_busy_client_id
+#: model:ir.model.fields,help:easy_busy_chats.field_res_config_settings__easy_busy_client_id
+msgid "The client ID for the EasyBusy API."
+msgstr "Client ID para la API de EasyBusy."
+
+#. module: easy_busy_chats
+#: model:ir.model.fields,help:easy_busy_chats.field_res_company__easy_busy_client_secret
+#: model:ir.model.fields,help:easy_busy_chats.field_res_config_settings__easy_busy_client_secret
+msgid "The client secret for the EasyBusy API."
+msgstr "Client Secret para la API de EasyBusy."
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.js:0
+msgid "This chat is already linked to %s, the link was kept."
+msgstr "Este chat ya está vinculado a %s, se ha mantenido el vínculo."
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.js:0
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_partner_form_easy_busy_chats
+msgid ""
+"This chat will no longer be linked to the contact. The chat itself is not "
+"deleted."
+msgstr ""
+"Este chat dejará de estar vinculado al contacto. El chat en sí no se "
+"elimina."
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.js:0
+#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_partner_form_easy_busy_chats
+msgid "Unlink"
+msgstr "Desvincular"
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
+#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.js:0
+msgid "Unlink Contact"
+msgstr "Desvincular contacto"
+
+#. module: easy_busy_chats
 #: model:res.groups,name:easy_busy_chats.group_easy_busy_chats_user
 msgid "User"
 msgstr "Usuario"
@@ -408,6 +554,12 @@ msgstr "Usuario"
 #: model:ir.model.fields,field_description:easy_busy_chats.field_easy_busy_chat_link__contact_user_name
 msgid "User name"
 msgstr "Nombre de usuario"
+
+#. module: easy_busy_chats
+#. odoo-javascript
+#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
+msgid "Video"
+msgstr "Vídeo"
 
 #. module: easy_busy_chats
 #. odoo-javascript
@@ -423,104 +575,11 @@ msgid ""
 "existing contact having the same phone number and link the chat to it "
 "automatically. The chat then offers 'View Contact' instead of 'Create "
 "Contact'."
-msgstr "Cuando se abre un chat que aún no está vinculado a ningún contacto, se busca un contacto existente con el mismo número de teléfono y el chat se vincula a él automáticamente. El chat ofrece entonces «Ver contacto» en lugar de «Crear contacto»."
-
-#. module: easy_busy_chats
-#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_easy_busy_chat_link_form
-#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_partner_form_easy_busy_chats
-msgid "Open Chat"
-msgstr "Abrir chat"
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
-msgid "Opportunities"
-msgstr "Oportunidades"
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.js:0
-#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
-msgid "Unlink Contact"
-msgstr "Desvincular contacto"
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
-msgid "Linked contact"
-msgstr "Contacto vinculado"
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
-msgid "No contact linked to this chat"
-msgstr "No hay ningún contacto vinculado a este chat"
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
-msgid "Deals (%s)"
-msgstr "Oportunidades (%s)"
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
-msgid "Manage Deals"
-msgstr "Gestionar oportunidades"
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
-msgid "Opportunity"
-msgstr "Oportunidad"
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
-msgid "Create a deal; selected messages are added to its notes."
-msgstr "Crear una oportunidad; los mensajes seleccionados se añaden a sus notas."
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
-msgid "Photo"
-msgstr "Foto"
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
-msgid "Video"
-msgstr "Vídeo"
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
-msgid "Audio"
-msgstr "Audio"
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
-msgid "Document"
-msgstr "Documento"
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
-msgid "Sticker"
-msgstr "Sticker"
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
-msgid "Call"
-msgstr "Llamada"
-
-#. module: easy_busy_chats
-#. odoo-python
-#: code:addons/easy_busy_chats/models/easy_busy_chats.py:0
-msgid "You are not allowed to unlink chat contacts."
-msgstr "No tiene permiso para desvincular contactos de chats."
+msgstr ""
+"Cuando se abre un chat que aún no está vinculado a ningún contacto, se busca"
+" un contacto existente con el mismo número de teléfono y el chat se vincula "
+"a él automáticamente. El chat ofrece entonces «Ver contacto» en lugar de "
+"«Crear contacto»."
 
 #. module: easy_busy_chats
 #. odoo-python
@@ -529,77 +588,13 @@ msgid "You are not allowed to link chats to contacts."
 msgstr "No tiene permiso para vincular chats a contactos."
 
 #. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.xml:0
-msgid "All Chats"
-msgstr "Todos los chats"
+#. odoo-python
+#: code:addons/easy_busy_chats/models/easy_busy_chats.py:0
+msgid "You are not allowed to unlink chat contacts."
+msgstr "No tiene permiso para desvincular contactos de chats."
 
 #. module: easy_busy_chats
 #. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chats_plugin.js:0
-msgid "Failed to load the chats plugin"
-msgstr "No se pudo cargar el plugin de chats"
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.js:0
-msgid "Failed to load the chat"
-msgstr "No se pudo cargar el chat"
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.xml:0
-#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_partner_form_easy_busy_chats
-msgid "Unlink"
-msgstr "Desvincular"
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.js:0
-#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_partner_form_easy_busy_chats
-msgid "This chat will no longer be linked to the contact. The chat itself is not deleted."
-msgstr "Este chat dejará de estar vinculado al contacto. El chat en sí no se elimina."
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.xml:0
-#: model_terms:ir.ui.view,arch_db:easy_busy_chats.view_partner_form_easy_busy_chats
-msgid "New Chat"
-msgstr "Nuevo chat"
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.js:0
-msgid "Chat created and linked to %s."
-msgstr "Chat creado y vinculado a %s."
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.js:0
-msgid "This chat is already linked to %s, the link was kept."
-msgstr "Este chat ya está vinculado a %s, se ha mantenido el vínculo."
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.js:0
-msgid "The chat was created but not linked to the contact."
-msgstr "El chat se creó, pero no se vinculó al contacto."
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.js:0
-msgid "The chat was created, but it can't be opened here. Find it in All Chats."
-msgstr "El chat se creó, pero no se puede abrir aquí. Búsquelo en Todos los chats."
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_conversation_dialog.js:0
-#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
-msgid "Chat unlinked from the contact."
-msgstr "Chat desvinculado del contacto."
-
-#. module: easy_busy_chats
-#. odoo-javascript
-#: code:addons/easy_busy_chats/static/src/core/web/chat_actions.js:0
-msgid "Failed to unlink the contact."
-msgstr "No se pudo desvincular el contacto."
+#: code:addons/easy_busy_chats/static/src/core/web/settings_messages.js:0
+msgid "Your user has no email"
+msgstr "Tu usuario no tiene correo electrónico"

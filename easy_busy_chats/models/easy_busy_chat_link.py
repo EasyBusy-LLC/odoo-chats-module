@@ -5,7 +5,7 @@ from urllib.parse import urlencode
 
 class EasyBusyChatLink(models.Model):
     _name = "easy.busy.chat.link"
-    _description = "Easy Busy Chat Link"
+    _description = "EasyBusy Chat Link"
     _rec_name = "chat_title"
     _order = "write_date desc"
 

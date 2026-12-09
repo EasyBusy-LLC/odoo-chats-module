@@ -1,4 +1,4 @@
-# Easy Busy Chats – Architecture Notes
+# EasyBusy Chats – Architecture Notes
 
 The addon bridges the React plugin (“easy_busy_chats” bundle) with Odoo CRM so that chats can create/view CRM artifacts and show contextual buttons only when relevant.
 
